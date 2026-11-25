@@ -14,13 +14,15 @@ export default function Hero({
     businesses,
 }: {
     image: { src: string; alt: string };
-    front?: string | null; // optional cut-out of the foreground (gives the "letters behind the mountain" depth)
+    front?: string | null; // cut-out of the foreground (gives the "letters behind the rock" depth)
     tone: "dark" | "white"; // colour of the giant letters
     destinations: number;
     businesses: number;
 }) {
     const t = LANDING_TEXT[useLocale() as Locale3];
     const dark = tone === "dark";
+    // The SAME dimming is applied to the photo and to the cut-out so they match
+    const dim = dark ? "" : "brightness-[0.78]";
     const chip = t.chip
         .replace("{d}", String(destinations))
         .replace("{b}", String(businesses));
@@ -32,18 +34,12 @@ export default function Hero({
                 src={image.src}
                 alt={image.alt}
                 priority
-                className="object-cover"
-            />
-            <div
-                className={`absolute inset-0 ${dark
-                        ? "bg-linear-to-b from-white/20 via-transparent to-black/45"
-                        : "bg-linear-to-b from-black/45 via-black/5 to-black/70"
-                    }`}
+                className={`object-cover ${dim}`}
             />
 
             {/* 2) giant title (edge to edge) */}
             <h1
-                className={`absolute inset-x-0 top-[20vh] z-10 px-3 text-center font-display text-[24vw] font-bold leading-[0.9] tracking-tight sm:top-[17vh] sm:text-[13vw] ${dark ? "text-lagoon-900" : "text-white drop-shadow-2xl"
+                className={`absolute inset-x-0 top-[9vh] z-10 px-3 text-center font-display text-[24vw] font-bold leading-[0.9] tracking-tight sm:top-[8vh] sm:text-[13vw] ${dark ? "text-lagoon-900" : "text-white drop-shadow-2xl"
                     }`}
             >
                 {t.bigLines.map((line, i) => (
@@ -53,14 +49,17 @@ export default function Hero({
                 ))}
             </h1>
 
-            {/* 3) foreground cut-out ABOVE the title: the letters look like they are behind it */}
+            {/* 3) cut-out ABOVE the title: the letters look like they are behind it */}
             {front && (
                 <div className="pointer-events-none absolute inset-0 z-20">
-                    <DestImage src={front} alt="" className="object-cover" />
+                    <DestImage src={front} alt="" className={`object-cover ${dim}`} />
                 </div>
             )}
 
-            {/* 4) text and buttons, bottom-left */}
+            {/* 4) dark gradient at the bottom only (keeps the text readable) */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[25] h-3/5 bg-linear-to-t from-black/75 to-transparent" />
+
+            {/* 5) text and buttons, bottom-left */}
             <div className="absolute inset-x-0 bottom-0 z-30 mx-auto max-w-7xl px-4 pb-24 sm:px-6 sm:pb-28">
                 <p className="mb-3 inline-flex rounded-full bg-white/20 px-4 py-2 text-sm backdrop-blur-sm">
                     {chip}

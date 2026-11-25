@@ -18,7 +18,7 @@ import { COMMUNITY_TEXT, type Locale3 } from "@/data/destinations";
 // Hero settings: change these to try other photos / colours
 const HERO = {
     src: "/images/sigiriya.jpg", // later: "/images/hero.jpg"
-    front: null as string | null, // later: "/images/hero-front.png" (the cut-out)
+    front: "/images/hero-front.webp", // later: "/images/hero-front.png" (the cut-out)
     tone: "white" as "white" | "dark", // "dark" only on a LIGHT, misty photo
 };
 export default async function HomePage({
