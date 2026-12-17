@@ -20,6 +20,17 @@ export type Pin = {
 
 type Chip = { key: string; label: string };
 
+// Whole Kurunegala district: [west, south] to [east, north]
+const DISTRICT_BOUNDS: [[number, number], [number, number]] = [
+    [79.75, 7.15],
+    [80.75, 8.1],
+];
+// The map cannot be dragged far outside the district
+const MAX_BOUNDS: [[number, number], [number, number]] = [
+    [79.3, 6.8],
+    [81.2, 8.6],
+];
+
 // Popup is built with textContent (never HTML) so user-written names are safe
 function buildPopup(
     p: Pin,
@@ -77,30 +88,17 @@ export default function MapView({
         const map = new maplibregl.Map({
             container: container.current,
             style: MAP_STYLE,
-            bounds: [
-                [79.5, 5.8],
-                [82.1, 9.95],
-            ],
-            fitBoundsOptions: { padding: 30 },
-            maxBounds: [
-                [73.0, 1.0],
-                [89.0, 15.0],
-            ],
-            center: [80.75, 7.85],
-            zoom: 6.1,
+            center: [80.25, 7.65],
+            zoom: 8.2,
+            maxBounds: MAX_BOUNDS,
         });
         map.addControl(
             new maplibregl.NavigationControl({ showCompass: false }),
             "top-right",
         );
+        // Show the whole district, whatever the screen size
+        map.fitBounds(DISTRICT_BOUNDS, { padding: 30, duration: 0 });
         mapRef.current = map;
-        map.fitBounds(
-            [
-                [79.5, 5.8],
-                [82.1, 9.95],
-            ],
-            { padding: 30, duration: 0 },
-        );
         return () => {
             map.remove();
             mapRef.current = null;

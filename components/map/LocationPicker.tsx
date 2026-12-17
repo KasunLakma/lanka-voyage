@@ -7,8 +7,9 @@ import { MAP_STYLE } from "@/lib/mapStyle";
 
 export type LatLng = { lat: number; lng: number };
 
-const inSriLanka = (lat: number, lng: number) =>
-    lat >= 5.5 && lat <= 10.0 && lng >= 79.3 && lng <= 82.2;
+// A generous box around Kurunegala district (same as the database rule)
+const inArea = (lat: number, lng: number) =>
+    lat >= 7.1 && lat <= 8.2 && lng >= 79.7 && lng <= 80.8;
 
 export default function LocationPicker({
     value,
@@ -41,7 +42,7 @@ export default function LocationPicker({
     function place(lat: number, lng: number) {
         const map = mapRef.current;
         if (!map) return;
-        if (!inSriLanka(lat, lng)) {
+        if (!inArea(lat, lng)) {
             setMsg(labelsRef.current.outside);
             return;
         }
@@ -52,7 +53,7 @@ export default function LocationPicker({
                 .addTo(map);
             marker.on("dragend", () => {
                 const ll = marker.getLngLat();
-                if (inSriLanka(ll.lat, ll.lng)) {
+                if (inArea(ll.lat, ll.lng)) {
                     onChangeRef.current({ lat: ll.lat, lng: ll.lng });
                 } else {
                     marker.setLngLat([lng, lat]);
@@ -71,11 +72,11 @@ export default function LocationPicker({
         const map = new maplibregl.Map({
             container: container.current,
             style: MAP_STYLE,
-            center: [80.7, 7.8],
-            zoom: 6.3,
+            center: [80.25, 7.65],
+            zoom: 8.2,
             maxBounds: [
-                [73.0, 1.0],
-                [89.0, 15.0],
+                [79.3, 6.8],
+                [81.2, 8.6],
             ],
         });
         map.addControl(

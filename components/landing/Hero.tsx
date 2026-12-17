@@ -13,7 +13,7 @@ export default function Hero({
     destinations,
     businesses,
 }: {
-    image: { src: string; alt: string };
+    image: { src: string; alt: string } | null;
     front?: string | null; // cut-out of the foreground (gives the "letters behind the rock" depth)
     tone: "dark" | "white"; // colour of the giant letters
     destinations: number;
@@ -28,29 +28,31 @@ export default function Hero({
         .replace("{b}", String(businesses));
 
     return (
-        <section className="relative -mt-[76px] min-h-svh overflow-hidden bg-lagoon-900 text-white">
-            {/* 1) background photo */}
-            <DestImage
-                src={image.src}
-                alt={image.alt}
-                priority
-                className={`object-cover ${dim}`}
-            />
+        <section className="relative -mt-[76px] min-h-svh overflow-hidden bg-linear-to-br from-lagoon-900 via-lagoon-800 to-ocean-700 text-white">
+            {/* 1) background photo (a plain gradient is shown until a photo is set) */}
+            {image && (
+                <DestImage
+                    src={image.src}
+                    alt={image.alt}
+                    priority
+                    className={`object-cover ${dim}`}
+                />
+            )}
 
-            {/* 2) giant title (edge to edge) */}
+            {/* 2) giant title */}
             <h1
-                className={`absolute inset-x-0 top-[9vh] z-10 px-3 text-center font-display text-[24vw] font-bold leading-[0.9] tracking-tight sm:top-[8vh] sm:text-[13vw] ${dark ? "text-lagoon-900" : "text-white drop-shadow-2xl"
+                className={`absolute inset-x-0 top-[12vh] z-10 px-3 text-center font-display font-bold leading-[0.95] tracking-tight sm:top-[10vh] ${t.titleClass} ${dark ? "text-lagoon-900" : "text-white drop-shadow-2xl"
                     }`}
             >
                 {t.bigLines.map((line, i) => (
-                    <span key={i} className="block sm:mr-[0.22em] sm:inline">
+                    <span key={i} className="block sm:inline">
                         {line}
                     </span>
                 ))}
             </h1>
 
             {/* 3) cut-out ABOVE the title: the letters look like they are behind it */}
-            {front && (
+            {image && front && (
                 <div className="pointer-events-none absolute inset-0 z-20">
                     <DestImage src={front} alt="" className={`object-cover ${dim}`} />
                 </div>
@@ -64,8 +66,8 @@ export default function Hero({
                 <p className="mb-3 inline-flex rounded-full bg-white/20 px-4 py-2 text-sm backdrop-blur-sm">
                     {chip}
                 </p>
-                <p className="max-w-xl text-2xl font-semibold sm:text-3xl">{t.tag1}</p>
-                <p className="mt-2 max-w-xl text-base text-white/90 sm:text-lg">
+                <p className="max-w-2xl text-2xl font-semibold sm:text-3xl">{t.tag1}</p>
+                <p className="mt-2 max-w-2xl text-base text-white/90 sm:text-lg">
                     {t.tag2}
                 </p>
                 <div className="mt-5 flex flex-wrap items-center gap-3">

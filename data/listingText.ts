@@ -65,12 +65,40 @@ export const CATEGORIES = [
     },
 ] as const;
 
+// Divisional Secretariat areas of Kurunegala district.
+// (The name DISTRICTS is kept so the rest of the code does not change.)
 export const DISTRICTS = [
-    "Ampara", "Anuradhapura", "Badulla", "Batticaloa", "Colombo", "Galle",
-    "Gampaha", "Hambantota", "Jaffna", "Kalutara", "Kandy", "Kegalle",
-    "Kilinochchi", "Kurunegala", "Mannar", "Matale", "Matara", "Monaragala",
-    "Mullaitivu", "Nuwara Eliya", "Polonnaruwa", "Puttalam", "Ratnapura",
-    "Trincomalee", "Vavuniya",
+    "Alawwa",
+    "Ambanpola",
+    "Bamunakotuwa",
+    "Bingiriya",
+    "Ehetuwewa",
+    "Galgamuwa",
+    "Ganewatta",
+    "Girathalana",
+    "Ibbagamuwa",
+    "Katupotha",
+    "Kobeigane",
+    "Kotawehera",
+    "Kuliyapitiya East",
+    "Kuliyapitiya West",
+    "Kurunegala",
+    "Maho",
+    "Mallawapitiya",
+    "Mawathagama",
+    "Narammala",
+    "Nikaweratiya",
+    "Panduwasnuwara East",
+    "Panduwasnuwara West",
+    "Pannala",
+    "Polgahawela",
+    "Polpithigama",
+    "Rasnayakapura",
+    "Rideegama",
+    "Udubaddawa",
+    "Wariyapola",
+    "Weerambugedara",
+
 ];
 
 export const LIST_TEXT = {

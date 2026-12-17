@@ -60,7 +60,7 @@ export async function generateMetadata({
             title: t("title"),
             description: t("description"),
             locale: OG_LOCALE[locale as keyof typeof OG_LOCALE] ?? "en_US",
-            images: ["/images/sigiriya.jpg"],
+
         },
         twitter: { card: "summary_large_image" },
     };

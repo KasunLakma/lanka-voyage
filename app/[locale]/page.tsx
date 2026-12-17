@@ -1,26 +1,24 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { Link } from "@/i18n/navigation";
-import { buttonStyles } from "@/components/ui/Button";
 import Hero from "@/components/landing/Hero";
-import IslandMap from "@/components/landing/IslandMap";
 import StatsBand from "@/components/landing/StatsBand";
 import DestinationExplorer from "@/components/home/DestinationExplorer";
 import { createClient } from "@/lib/supabase/server";
-import { destImage, destName, fetchDestinations } from "@/lib/destinations";
+import { fetchDestinations } from "@/lib/destinations";
 import { youtubeThumb } from "@/lib/youtube";
 import { listingImageUrl } from "@/lib/images";
 import { LANDING_TEXT } from "@/data/landingText";
-import { COMMUNITY_TEXT, type Locale3 } from "@/data/destinations";
+import type { Locale3 } from "@/data/destinations";
 
-// Hero settings: change these to try other photos / colours
+// Hero settings. Photo and cut-out stay empty until you add the Ethagala photo.
 const HERO = {
-    src: "/images/sigiriya.jpg", // later: "/images/hero.jpg"
-    front: "/images/hero-front.webp", // later: "/images/hero-front.png" (the cut-out)
-    tone: "white" as "white" | "dark", // "dark" only on a LIGHT, misty photo
+    src: null as string | null, // later: "/images/ethagala.jpg"
+    front: null as string | null, // later: "/images/ethagala-front.webp"
+    tone: "white" as "white" | "dark",
 };
+
 export default async function HomePage({
     params,
 }: {
@@ -31,7 +29,6 @@ export default async function HomePage({
     const ts = await getTranslations("sections");
     const tn = await getTranslations("nav");
     const lt = LANDING_TEXT[locale];
-    const community = COMMUNITY_TEXT[locale];
 
     const supabase = await createClient();
     const [dests, videosRes, articlesRes, listingsCount, videosCount, articlesCount] =
@@ -69,22 +66,11 @@ export default async function HomePage({
     return (
         <>
             <Hero
-                image={{ src: HERO.src, alt: "Sri Lanka" }}
+                image={HERO.src ? { src: HERO.src, alt: "Kurunegala" } : null}
                 front={HERO.front}
                 tone={HERO.tone}
                 destinations={dests.length}
                 businesses={businesses}
-            />
-
-            <IslandMap
-                pins={dests.map((d) => ({
-                    slug: d.slug,
-                    name: destName(d, locale),
-                    lat: d.lat,
-                    lng: d.lng,
-                }))}
-                title={lt.mapTitle}
-                note={lt.mapNote}
             />
 
             <StatsBand
@@ -104,20 +90,18 @@ export default async function HomePage({
             )}
 
             <Container className="mt-16">
-                <div className="relative flex min-h-80 items-end overflow-hidden rounded-3xl p-8 text-white sm:p-12">
-                    <Image
-                        src="/images/ella.jpg"
-                        alt=""
-                        fill
-                        sizes="100vw"
-                        className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-linear-to-r from-black/70 to-black/10" />
-                    <div className="relative max-w-xl">
+                <div className="relative flex min-h-72 items-end overflow-hidden rounded-3xl bg-linear-to-br from-lagoon-900 via-lagoon-800 to-ocean-700 p-8 text-white sm:p-12">
+                    <span
+                        aria-hidden
+                        className="absolute -right-4 -top-6 text-[11rem] opacity-15"
+                    >
+                        🐘
+                    </span>
+                    <div className="relative max-w-2xl">
                         <h2 className="font-display text-3xl font-extrabold sm:text-5xl">
-                            {community.title}
+                            {lt.community.title}
                         </h2>
-                        <p className="mt-3 text-lg text-white/90">{community.sub}</p>
+                        <p className="mt-3 text-lg text-white/90">{lt.community.sub}</p>
                         <Link
                             href="/register"
                             className="mt-6 inline-flex rounded-full bg-sun px-7 py-3.5 text-sm font-bold text-lagoon-900 hover:brightness-95"

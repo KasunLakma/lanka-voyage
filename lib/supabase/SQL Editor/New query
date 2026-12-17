@@ -1,0 +1,48 @@
+-- 1) "Area" list = the 30 Divisional Secretariat areas of Kurunegala district
+--    (NOT VALID = new rows are checked, old test rows are left alone)
+alter table public.videos drop constraint if exists videos_district_check;
+alter table public.videos add constraint videos_district_check check (district in (
+  'Alawwa','Ambanpola','Bamunakotuwa','Bingiriya','Ehetuwewa','Galgamuwa',
+  'Ganewatta','Girathalana','Ibbagamuwa','Katupotha','Kobeigane','Kotawehera',
+  'Kuliyapitiya East','Kuliyapitiya West','Kurunegala','Maho','Mallawapitiya',
+  'Mawathagama','Narammala','Nikaweratiya','Panduwasnuwara East',
+  'Panduwasnuwara West','Pannala','Polgahawela','Polpithigama','Rasnayakapura',
+  'Rideegama','Udubaddawa','Wariyapola','Weerambugedara'
+)) not valid;
+
+alter table public.articles drop constraint if exists articles_district_check;
+alter table public.articles add constraint articles_district_check check (district in (
+  'Alawwa','Ambanpola','Bamunakotuwa','Bingiriya','Ehetuwewa','Galgamuwa',
+  'Ganewatta','Girathalana','Ibbagamuwa','Katupotha','Kobeigane','Kotawehera',
+  'Kuliyapitiya East','Kuliyapitiya West','Kurunegala','Maho','Mallawapitiya',
+  'Mawathagama','Narammala','Nikaweratiya','Panduwasnuwara East',
+  'Panduwasnuwara West','Pannala','Polgahawela','Polpithigama','Rasnayakapura',
+  'Rideegama','Udubaddawa','Wariyapola','Weerambugedara'
+)) not valid;
+
+-- 2) Map locations must be inside the Kurunegala area (a generous box)
+alter table public.listings
+  drop constraint if exists listings_lat_check,
+  drop constraint if exists listings_lng_check;
+alter table public.listings
+  add constraint listings_lat_check check (lat is null or lat between 7.1 and 8.2) not valid,
+  add constraint listings_lng_check check (lng is null or lng between 79.7 and 80.8) not valid;
+
+alter table public.destinations
+  drop constraint if exists destinations_lat_check,
+  drop constraint if exists destinations_lng_check;
+alter table public.destinations
+  add constraint destinations_lat_check check (lat between 7.1 and 8.2) not valid,
+  add constraint destinations_lng_check check (lng between 79.7 and 80.8) not valid;
+
+alter table public.upcoming_destinations
+  drop constraint if exists upcoming_destinations_lat_check,
+  drop constraint if exists upcoming_destinations_lng_check;
+alter table public.upcoming_destinations
+  add constraint upcoming_destinations_lat_check check (lat is null or lat between 7.1 and 8.2) not valid,
+  add constraint upcoming_destinations_lng_check check (lng is null or lng between 79.7 and 80.8) not valid;
+
+-- 3) Remove the 5 old destinations (Sigiriya, Ella...) and what points to them
+delete from public.reviews where target_type = 'destination';
+delete from public.favorites where target_type = 'destination';
+delete from public.destinations;

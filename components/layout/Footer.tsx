@@ -21,7 +21,7 @@ export default function Footer() {
         <footer className="mt-16 border-t border-line bg-card py-8">
             <Container className="flex flex-col gap-6 text-sm text-muted">
                 <div className="flex flex-col items-center justify-between gap-2 sm:flex-row">
-                    <p className="font-semibold text-ocean-700">🌴 Lanka Voyage</p>
+                    <p className="font-semibold text-ocean-700">🐘 Hastishailapura</p>
                     <p>{t("tagline")}</p>
                 </div>
                 <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 sm:justify-start">

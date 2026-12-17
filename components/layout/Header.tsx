@@ -25,9 +25,9 @@ export default function Header() {
             <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 rounded-full border border-white/40 bg-card/80 px-4 shadow-lg backdrop-blur-xl sm:px-6">
                 <Link
                     href="/"
-                    className="whitespace-nowrap font-display text-sm font-extrabold tracking-wide text-ink"
+                    className="whitespace-nowrap font-display text-xs font-extrabold tracking-wide text-ink sm:text-sm"
                 >
-                    🌴 LANKA VOYAGE
+                    🐘 HASTISHAILAPURA
                 </Link>
 
                 <nav className="hidden items-center gap-5 xl:flex">

@@ -1,7 +1,7 @@
 {
     "meta": {
-        "title": "Lanka Voyage – Discover Sri Lanka",
-        "description": "Destinations, stays, vehicles, guides, maps and videos for your Sri Lanka trip."
+        "title": "Hastishailapura – Discover Kurunegala",
+        "description": "Heritage, temples, nature, stays, guides and maps for your trip to Kurunegala, Sri Lanka."
     },
     "nav": {
         "destinations": "Destinations",
@@ -15,9 +15,9 @@
         "register": "Sign up"
     },
     "hero": {
-        "title": "Discover the Pearl of the Indian Ocean",
-        "subtitle": "Beaches, mountains, culture and wildlife — everything for your Sri Lanka trip in one place.",
-        "searchPlaceholder": "Where do you want to go?",
+        "title": "Discover Kurunegala",
+        "subtitle": "Ancient kingdoms, rock fortresses, temples and lakes.",
+        "searchPlaceholder": "What are you looking for?",
         "searchButton": "Search"
     },
     "categories": {
@@ -44,7 +44,7 @@
         "backHome": "Back to home"
     },
     "footer": {
-        "tagline": "Your trusted guide to Sri Lanka",
+        "tagline": "Your guide to Kurunegala, the Elephant Rock City",
         "rights": "All rights reserved."
     }
 }

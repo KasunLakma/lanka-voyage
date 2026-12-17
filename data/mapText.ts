@@ -1,7 +1,7 @@
 export const MAP_TEXT = {
     en: {
         title: "Map",
-        subtitle: "Find destinations and tourism businesses across Sri Lanka.",
+        subtitle: "Find destinations and tourism businesses across Kurunegala district.",
         nearMe: "📍 Near me",
         call: "Call",
         open: "Open",
@@ -14,11 +14,11 @@ export const MAP_TEXT = {
         useMyLocation: "📍 Use my current location",
         clear: "Clear location",
         locationSet: "Location selected",
-        outside: "Please choose a place inside Sri Lanka.",
+        outside: "Please choose a place inside the Kurunegala area.",
     },
     si: {
         title: "සිතියම",
-        subtitle: "ශ්‍රී ලංකාව පුරා ගමනාන්ත සහ සංචාරක ව්‍යාපාර සොයා ගන්න.",
+        subtitle: "කුරුණෑගල දිස්ත්‍රික්කය පුරා ගමනාන්ත සහ සංචාරක ව්‍යාපාර සොයා ගන්න.",
         nearMe: "📍 මට ආසන්නව",
         call: "අමතන්න",
         open: "විවෘත කරන්න",
@@ -31,12 +31,12 @@ export const MAP_TEXT = {
         useMyLocation: "📍 මගේ වත්මන් ස්ථානය භාවිත කරන්න",
         clear: "ස්ථානය ඉවත් කරන්න",
         locationSet: "ස්ථානය තෝරා ගන්නා ලදී",
-        outside: "කරුණාකර ශ්‍රී ලංකාව තුළ ස්ථානයක් තෝරන්න.",
+        outside: "කරුණාකර කුරුණෑගල ප්‍රදේශය තුළ ස්ථානයක් තෝරන්න.",
     },
     ta: {
         title: "வரைபடம்",
         subtitle:
-            "இலங்கை முழுவதும் சேருமிடங்களையும் சுற்றுலா வணிகங்களையும் கண்டறியுங்கள்.",
+            "குருணாகல் மாவட்டம் முழுவதும் சேருமிடங்களையும் சுற்றுலா வணிகங்களையும் கண்டறியுங்கள்.",
         nearMe: "📍 என் அருகில்",
         call: "அழை",
         open: "திற",
@@ -49,6 +49,6 @@ export const MAP_TEXT = {
         useMyLocation: "📍 என் தற்போதைய இடத்தைப் பயன்படுத்து",
         clear: "இடத்தை அகற்று",
         locationSet: "இடம் தேர்ந்தெடுக்கப்பட்டது",
-        outside: "இலங்கைக்குள் ஒரு இடத்தைத் தேர்ந்தெடுக்கவும்.",
+        outside: "குருணாகல் பகுதிக்குள் ஒரு இடத்தைத் தேர்ந்தெடுக்கவும்.",
     },
 } as const;
