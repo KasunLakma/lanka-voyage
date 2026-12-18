@@ -41,7 +41,7 @@ export default function Hero({
 
             {/* 2) giant title */}
             <h1
-                className={`absolute inset-x-0 top-[12vh] z-10 px-3 text-center font-display font-bold leading-[0.95] tracking-tight sm:top-[10vh] ${t.titleClass} ${dark ? "text-lagoon-900" : "text-white drop-shadow-2xl"
+                className={`absolute inset-x-0 top-[18vh] z-10 px-3 text-center font-display font-bold leading-[0.95] tracking-tight sm:top-[17vh] ${t.titleClass} ${dark ? "text-lagoon-900" : "text-white drop-shadow-2xl"
                     }`}
             >
                 {t.bigLines.map((line, i) => (
